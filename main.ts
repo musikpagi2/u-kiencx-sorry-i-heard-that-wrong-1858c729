@@ -7,8 +7,11 @@ import { mkdirSync, writeFileSync } from "node:fs";
 // its place: a mundane command ("dim the lights") misheard as a shopping
 // order, with the consequence already in motion — the classic smart-speaker
 // failure mode, but not the tired misheard-song-title or misheard-name joke.
-const ENTRY =
-  "Sorry, I heard 'dim the lights' as 'order nine fridges,' and three are already on their way.";
+const PARTS = [
+  "Sorry, I heard 'dim the lights' as 'order nine fridges,' ",
+  "and three are already on their way.",
+];
+const ENTRY = PARTS.join("");
 
 mkdirSync("/output", { recursive: true });
 writeFileSync("/output/entry.txt", ENTRY, "utf8");
